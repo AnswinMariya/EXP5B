@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Shop Order Bill</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header */
+    .header {
+      background-color: #b33b3b;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* Cake Section */
+    .cake-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 30px;
+      flex-wrap: wrap;
+    }
+
+    .cake {
+      text-align: center;
+      width: 200px;
+    }
+
+    .cake img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .cake p {
+      margin-top: 10px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    /* Order Form */
+    .order-section {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .order-section h2 {
+      color: #0073e6;
+      font-size: 24px;
+    }
+
+    .order-box {
+      width: 380px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: left;
+    }
+
+    label {
+      font-weight: 500;
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background-color: #0073e6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #005bb5;
+    }
+
+    .bill-btn {
+      background-color: #3cb371;
+      margin-top: 15px;
+    }
+
+    .bill-btn:hover {
+      background-color: #2e8b57;
+    }
+
+    .result {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #006400;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">CAKE SHOP</div>
+
+  <!-- Cake Images -->
+  <div class="cake-container">
+    <div class="cake">
+      <img src="https://i.imgur.com/OGN1W8y.jpg" alt="Rainbow Cake">
+      <p>Rainbow Cake – Rs. 300</p>
+    </div>
+    <div class="cake">
+      <img src="https://i.imgur.com/Qm6zJwL.jpg" alt="Chocolate Cake">
+      <p>Chocolate Cake – Rs. 200</p>
+    </div>
+    <div class="cake">
+      <img src="https://i.imgur.com/7SeMe0T.jpg" alt="Red Velvet Cake">
+      <p>Red Velvet Cake – Rs. 250</p>
+    </div>
+    <div class="cake">
+      <img src="https://i.imgur.com/zMZJXQr.jpg" alt="Black Forest Cake">
+      <p>Black Forest Cake – Rs. 350</p>
+    </div>
+  </div>
+
+  <!-- Order Section -->
+  <div class="order-section">
+    <h2>Order Cake</h2>
+    <div class="order-box">
+      <label>Rainbow Cake (Quantity)</label>
+      <input type="number" id="rainbow" min="0" placeholder="Enter quantity">
+
+      <label>Chocolate Cake (Quantity)</label>
+      <input type="number" id="chocolate" min="0" placeholder="Enter quantity">
+
+      <label>Red Velvet Cake (Quantity)</label>
+      <input type="number" id="redvelvet" min="0" placeholder="Enter quantity">
+
+      <label>Black Forest Cake (Quantity)</label>
+      <input type="number" id="blackforest" min="0" placeholder="Enter quantity">
+
+      <button class="btn" onclick="calculateBill()">Place Order</button>
+      <button class="btn bill-btn" onclick="showBill()">Purchase Order Bill!!!</button>
+    </div>
+  </div>
+
+  <!-- Result Section -->
+  <div class="result" id="result">Total Price: Rs. 0</div>
+
+  <script>
+    let total = 0;
+
+    function calculateBill() {
+      const rainbow = parseInt(document.getElementById('rainbow').value) || 0;
+      const chocolate = parseInt(document.getElementById('chocolate').value) || 0;
+      const redvelvet = parseInt(document.getElementById('redvelvet').value) || 0;
+      const blackforest = parseInt(document.getElementById('blackforest').value) || 0;
+
+      total = (rainbow * 300) + (chocolate * 200) + (redvelvet * 250) + (blackforest * 350);
+
+      document.getElementById('result').innerHTML = `Total Price: Rs. ${total}`;
+    }
+
+    function showBill() {
+      if (total === 0) {
+        alert("Please select at least one cake before purchasing!");
+      } else {
+        alert(`🎂 Your Total Bill Amount is Rs. ${total}. Thank you for your order!`);
+      }
+    }
+  </script>
+</body>
+</html>
